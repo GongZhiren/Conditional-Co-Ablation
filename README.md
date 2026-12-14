@@ -26,7 +26,7 @@ dormant components that become load-bearing under intervention.**
   <tr>
     <td><strong>▶ Tutorial</strong></td>
     <td>A narrated 3½-minute walkthrough</td>
-    <td><a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/#tutorial"><strong>Watch the tutorial →</strong></a></td>
+    <td><a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/tutorial.html"><strong>Watch the tutorial →</strong></a></td>
   </tr>
   <tr>
     <td><strong>🚀 Colab</strong></td>
