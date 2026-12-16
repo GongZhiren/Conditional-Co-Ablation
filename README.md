@@ -1,68 +1,45 @@
-<div align="center">
-
-# Conditional Co-Ablation (CoAx)
-
-### Recovering Self-Repair Backups in Transformer Circuits
-
-**CoAx measures how much a component's ablation effect grows after a supplied
-primary circuit is removed. It is a forward-only, label-free way to recover
-dormant components that become load-bearing under intervention.**
-
 <p align="center">
-  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, He Lu, Tiantong Wang, Yichi Zhang, Yixin Wang, Zihao Zeng, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
+  <a name="conditional-co-ablation-coax"></a>
+  <a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/"><img src="assets/banner.png" width="100%" alt="Conditional Co-Ablation (CoAx) project page"></a>
 </p>
 
+<h2 align="center">Recovering Self-Repair Backups in Transformer Circuits</h2>
+
+<p align="center">
+  CoAx finds backup components by comparing ablation effects before and after removing a primary circuit.<br>
+  <strong>Forward-only and label-free</strong> · 0.941 ± 0.004 backup ROC-AUC on GPT-2-small IOI
+</p>
+
+<p align="center">
+  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren&nbsp;Gong</strong></a> · He&nbsp;Lu · Tiantong&nbsp;Wang · Yichi&nbsp;Zhang · Yixin&nbsp;Wang · Zihao&nbsp;Zeng · Ming&nbsp;Xiao · Chau&nbsp;Yuen · Wei&nbsp;Yang&nbsp;Bryan&nbsp;Lim
+</p>
+
+<div align="center">
 <table>
   <tr>
-    <td><strong>📄 Paper</strong></td>
-    <td>Method, analysis, and full experiments</td>
-    <td><a href="https://arxiv.org/abs/2607.01940"><strong>Read the paper →</strong></a></td>
-  </tr>
-  <tr>
-    <td><strong>🌐 Project</strong></td>
-    <td>Visual results and the CoAx story</td>
-    <td><a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/"><strong>Explore the project →</strong></a></td>
-  </tr>
-  <tr>
-    <td><strong>▶ Tutorial</strong></td>
-    <td>A narrated 3½-minute walkthrough</td>
-    <td><a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/tutorial.html"><strong>Watch the tutorial →</strong></a></td>
-  </tr>
-  <tr>
-    <td><strong>🚀 Colab</strong></td>
-    <td>Run the visual quickstart without local setup</td>
-    <td><a href="https://colab.research.google.com/github/GongZhiren/Conditional-Co-Ablation/blob/main/notebooks/coax_quickstart.ipynb"><strong>Try CoAx →</strong></a></td>
+    <td align="center" width="230">
+      <a href="https://arxiv.org/abs/2607.01940"><strong>📄 Paper</strong></a><br>
+      <sub>arXiv</sub>
+    </td>
+    <td align="center" width="230">
+      <a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/"><strong>🌐 Project</strong></a><br>
+      <sub><a href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/tutorial.html">Tutorial</a></sub>
+    </td>
+    <td align="center" width="230">
+      <a href="https://colab.research.google.com/github/GongZhiren/Conditional-Co-Ablation/blob/main/notebooks/coax_quickstart.ipynb"><strong>🚀 Colab</strong></a><br>
+      <sub>Try CoAx</sub>
+    </td>
   </tr>
 </table>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![Reproducible experiments](https://img.shields.io/badge/experiments-reproducible-brightgreen.svg)](REPRODUCIBILITY.md)
-[![Release checks](https://github.com/GongZhiren/Conditional-Co-Ablation/actions/workflows/release-check.yml/badge.svg)](https://github.com/GongZhiren/Conditional-Co-Ablation/actions/workflows/release-check.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-078579.svg?style=flat-square)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?style=flat-square)](https://www.python.org)
+[![Reproduction guide](https://img.shields.io/badge/guide-reproduction-078579.svg?style=flat-square)](REPRODUCIBILITY.md)
+[![Release checks](https://github.com/GongZhiren/Conditional-Co-Ablation/actions/workflows/release-check.yml/badge.svg?branch=main)](https://github.com/GongZhiren/Conditional-Co-Ablation/actions/workflows/release-check.yml)
 
-[Overview](#method) · [When to use CoAx](#when-to-use-coax) · [Quick start](#quick-start) · [Reproduce](#reproducing-the-core-paper-results) · [Models](#model-registry) · [Troubleshooting](#troubleshooting)
+[**Method**](#method) · [**Use&nbsp;cases**](#when-to-use-coax) · [**Quick&nbsp;start**](#quick-start) · [**Results**](#key-results) · [**Reproduce**](#reproducing-the-core-paper-results) · [**Models**](#model-registry) · [**Help**](#troubleshooting) · [**Citation**](#citation)
 
 </div>
-
-<p align="center">
-  <img src="assets/fig1.png" alt="CoAx overview: self-repair, conditional circuit completion, and causal validation" width="100%">
-</p>
-
-<p align="center"><em>Figure 1. CoAx exposes dormant backup components after primary-circuit removal and uses them to complete the causal account.</em></p>
-
-## News
-
-- **September 2026 — expanded CoAx and experiments.** We further developed CoAx
-  with deeper causal validation, circuit completion and knockout,
-  mechanism-matched intervention panels, and held-out completion across model
-  families. See the latest [arXiv version](https://arxiv.org/abs/2607.01940)
-  for the full study.
-- **September 2026 — improved open-source implementation.** The codebase now
-  offers an installable package, a guided visual quickstart, portable model
-  configuration, structured artifacts, resumable long runs, and streamlined
-  reproduction commands.
-- **July 2026 — initial release.** Reference implementation for the first arXiv
-  version.
 
 ## Method
 
@@ -77,6 +54,12 @@ comp_u(S) = E(delta_z[u | S removed]) - E(delta_z[u | intact])
 positive score means that removing `S` increases the magnitude of `u`'s causal
 effect. The clean distribution and, when requested, the clean top-r support are
 fixed across all interventions.
+
+<p align="center">
+  <img src="assets/fig1.png" alt="CoAx overview: self-repair, conditional circuit completion, and causal validation" width="100%">
+</p>
+
+<p align="center"><em>Figure 1. CoAx exposes dormant backup components after primary-circuit removal and uses them to complete the causal account.</em></p>
 
 On GPT-2-small IOI, the paper protocol uses 96 prompts at the answer position,
 the full 50,257-token vocabulary, zero ablation, and prompt seeds `1 15 22 8`.
@@ -118,11 +101,13 @@ location. No checkpoint, cache, or machine-specific path is committed here.
 
 ## Quick start
 
+The [3½-minute tutorial](https://gongzhiren.github.io/Conditional-Co-Ablation-website/tutorial.html) introduces the method.
 The [Colab quickstart](https://colab.research.google.com/github/GongZhiren/Conditional-Co-Ablation/blob/main/notebooks/coax_quickstart.ipynb)
 runs the reduced GPT-2-small experiment and turns its JSON artifact into head
 rankings and 12 × 12 score maps. No local setup is required beyond a Google
 Colab runtime.
 
+For a local run, follow [Installation](#installation) first.
 This reduced run checks the complete forward-only path. It is not the paper
 protocol and should not be compared with reported numbers.
 
@@ -161,16 +146,22 @@ An auxiliary normalized CoAx variant reaches `0.984 ± 0.001`; it is included in
 the component analysis rather than treated as a separate baseline. Signed
 growth remains the method's default because it has the exact interaction
 decomposition developed in the paper, transfers directly across mechanisms,
-and avoids division by near-zero intact effects. Its label-free selection is causally load-bearing: freezing the
-selected heads causes an IOI-margin loss of `0.90 ± 0.07`. Used as a circuit
+and avoids division by near-zero intact effects.
+
+**Causal validation.** Freezing the selected heads causes an IOI-margin loss of `0.90 ± 0.07`. Used as a circuit
 completion, it reduces incompleteness from `0.474 ± 0.030` to `0.236 ± 0.037`;
-its knockout closely matches the documented backup intervention. Across the
-mechanism-matched panel, CoAx is positive in `11/12`
+its knockout closely matches the documented backup intervention.
+
+**Across mechanisms.** In the mechanism-matched panel, CoAx is positive in `11/12`
 instances and all `4/4` mechanism clusters, with macro Spearman `0.123` and a
-nested 95% interval of `[0.047, 0.201]`. Under held-out, equal-budget circuit
+nested 95% interval of `[0.047, 0.201]`.
+
+**Across models.** Under held-out, equal-budget circuit
 completion, CoAx exceeds a size-matched random completion on all `8/8`
 non-GPT-2 models and the role-matched next induction heads on `5/8`, with a
-`6.70×` family-macro gain over random. Machine-readable paper values and exact commands live in
+`6.70×` family-macro gain over random.
+
+Machine-readable paper values and exact commands live in
 [`results/reference_metrics.json`](results/reference_metrics.json).
 
 ## Reproducing the core paper results
@@ -366,6 +357,20 @@ outputs/                 generated JSON artifacts (created at runtime, ignored)
 
 The release intentionally excludes model weights, caches, generated experiment
 logs, manuscript sources, internal diagnostics, and submission materials.
+
+## News
+
+- **September 2026 — expanded CoAx and experiments.** We further developed CoAx
+  with deeper causal validation, circuit completion and knockout,
+  mechanism-matched intervention panels, and held-out completion across model
+  families. See the latest [arXiv version](https://arxiv.org/abs/2607.01940)
+  for the full study.
+- **September 2026 — improved open-source implementation.** The codebase now
+  offers an installable package, a guided visual quickstart, portable model
+  configuration, structured artifacts, resumable long runs, and streamlined
+  reproduction commands.
+- **July 2026 — initial release.** Reference implementation for the first arXiv
+  version.
 
 ## Citation
 
